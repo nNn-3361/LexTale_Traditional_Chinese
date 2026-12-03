@@ -3,6 +3,7 @@
 One line per change: date, summary, pull request. Newest first.
 
 - 2026-12-03: Test instructions no longer ask for speed ("不用趕時間，請以準確為主"), as in LEXTALE_CH, so scores reflect character knowledge and can be compared with it; RTs are still recorded (team decision). (#44)
+- 2026-12-03: README: the stimulus font is Noto Serif TC (as in the item set), not Source Han Serif TC, which only the removed first draft used. (#43)
 - 2026-12-03: Added the corpus frequency (MOE 2012-2015, LEXTALE_CH bands) of the 90 real characters; 39 are below 1 per million and 8 do not occur in the corpus, flagged for team review. The pilot and analysis pages now show the bands. (#41)
 - 2026-11-25: Pseudo-character maker: "校正筆畫粗細" now measures each part as drawn and matches it to the real characters' median stroke width, instead of estimating from the scale only, which often made parts too thick; pressing it again gives the same result. Stored items render unchanged. (#40)
 - 2026-11-24: Item analysis page now reads the latest runs from the results sheet automatically (Apps Script GET, participant codes left out), so anyone with the link sees the data; the Apps Script must be redeployed. (#39)
