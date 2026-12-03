@@ -37,7 +37,7 @@ Made by the team between 2026-11-06 and 2026-11-11:
 | Who it is for | Learners of Chinese; researchers who need to check participants' Chinese level; Chinese teachers. |
 | Native speakers | Tested as the difficulty baseline: real characters most native speakers do not know, and pseudo-characters they take for real, are dropped. |
 | Validity | The team collects participants' Chinese proficiency test scores (for example TOCFL) and checks for a positive correlation with the test score. |
-| Stimuli | Every item (real or pseudo) is shown as an image rendered in the same font (Source Han Serif TC), so rendering cannot give away the answer. |
+| Stimuli | Every item (real or pseudo) is shown as an image rendered in the same font (Noto Serif TC, used by the pseudo-character maker), so rendering cannot give away the answer. |
 | System | Built by the team (not Pavlovia, JATOS or similar). |
 | Database (full system) | MySQL 8.0 or later, `utf8mb4`, `utf8mb4_bin` for character columns. |
 | Hosting for the pilot | No server for now. The pilot runs on GitHub Pages and saves results to a Google Sheet. Long-term hosting is to be discussed with the supervisor. |
@@ -172,7 +172,8 @@ Checked on 2026-11-11 against the sources linked below, unless marked otherwise.
 - Peng, D.-L., Li, Y.-P., & Yang, H. (1997). Orthographic processing in the identification of Chinese characters. In H.-C. Chen (Ed.), *Cognitive processing of Chinese and related Asian languages* (pp. 85-108). The Chinese University Press. (Source of LEXTALE_CH's pseudo-characters. Checked against the reference list of Chan & Chang, 2018; the book itself was not consulted.)
 - Da, J. (2004). Modern Chinese character frequency list. (Frequency source of LEXTALE_CH; simplified Chinese, about 193 million characters. Not used here.)
 - 國家教育研究院 [National Academy for Educational Research] (2018).《一○○至一○四年常用語詞調查報告書》[Report on the survey of common words, 2011-2015]. ISBN 9789860583854. Frequency tables published by the Ministry of Education: https://language.moe.gov.tw/result.aspx?classify_sn=44&subclassify_sn=454. The 2012-2015 (民國101-104年) tables are the frequency source for our real characters. Not openly licensed; see Open issues.
-- Adobe. Source Han Serif (思源宋體), version 2.003. SIL Open Font License 1.1. https://github.com/adobe-fonts/source-han-serif. Used to render all stimulus images; the font file is not stored in this repository.
+- Google. Noto Serif TC, loaded from Google Fonts (https://fonts.google.com/noto/specimen/Noto+Serif+TC) by the pseudo-character maker. SIL Open Font License 1.1. Used to render all images of the current item set (`font` column of `stimuli/sets/pilot-v2/items.csv`); the font file is not stored in this repository. Noto Serif CJK and Adobe's Source Han Serif (思源宋體) are the same typeface design under two names [Unverified, confidence 90%; check https://github.com/notofonts/noto-cjk].
+- Adobe. Source Han Serif (思源宋體), version 2.003. SIL Open Font License 1.1. https://github.com/adobe-fonts/source-han-serif. Used for the removed first draft set (`pilot-draft-v1`) only.
 - cjkvi-ids (Ideographic Description Sequences): https://github.com/cjkvi/cjkvi-ids. Used to look up character structures.
 
 ## License
