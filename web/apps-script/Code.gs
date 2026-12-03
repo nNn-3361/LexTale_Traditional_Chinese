@@ -25,7 +25,12 @@ var TRIAL_COLUMNS = [
 var RUN_COLUMNS = [
   'run_id', 'created_at', 'received_at', 'label', 'participant_code', 'set', 'bank_set', 'consent_version',
   'n_trials', 'avg_pct', 'real_pct', 'pseudo_pct', 'ghent', 'd_prime', 'mean_rt_correct_ms', 'user_agent',
+  // Background questions after the test (added 2026-12-03, consent draft-1). Empty when not answered.
+  'bg_l1', 'bg_script', 'bg_years', 'bg_self_overall', 'bg_self_listening', 'bg_self_speaking',
+  'bg_self_reading', 'bg_self_writing', 'bg_cert',
 ];
+var BG_CODES = ['bg_l1', 'bg_script', 'bg_cert'];
+var BG_SELF = ['bg_self_overall', 'bg_self_listening', 'bg_self_speaking', 'bg_self_reading', 'bg_self_writing'];
 var MAX_TRIALS = 300;
 
 /**
@@ -92,7 +97,8 @@ function doPost(e) {
     trials.getRange(trials.getLastRow() + 1, 1, rows.length, TRIAL_COLUMNS.length).setValues(rows);
     runs.appendRow([run.run_id, run.created_at, now, run.label, run.participant_code, run.set, run.bank_set,
       run.consent_version, run.n_trials, run.avg_pct, run.real_pct, run.pseudo_pct, run.ghent, run.d_prime,
-      run.mean_rt_correct_ms, run.user_agent].map(safe_));
+      run.mean_rt_correct_ms, run.user_agent, run.bg_l1, run.bg_script, run.bg_years, run.bg_self_overall,
+      run.bg_self_listening, run.bg_self_speaking, run.bg_self_reading, run.bg_self_writing, run.bg_cert].map(safe_));
     return json_({ ok: true });
   } catch (err) {
     return json_({ ok: false, error: String(err) });
@@ -107,6 +113,16 @@ function validate_(b) {
   if (!/^[0-9A-Za-z-]{8,40}$/.test(r.run_id || '')) return 'bad run_id';
   if (!/^[A-Za-z0-9_-]{0,20}$/.test(r.label || '')) return 'bad label';
   if (!/^[A-Za-z0-9_-]{0,20}$/.test(r.participant_code || '')) return 'bad participant_code';
+  for (var c = 0; c < BG_CODES.length; c++) {
+    if (r[BG_CODES[c]] !== undefined && !/^[a-z0-9_]{0,20}$/.test(r[BG_CODES[c]])) return 'bad ' + BG_CODES[c];
+  }
+  for (var s = 0; s < BG_SELF.length; s++) {
+    var x = r[BG_SELF[s]];
+    if (x !== undefined && x !== '' && !(typeof x === 'number' && x >= 1 && x <= 10 && x % 1 === 0)) return 'bad ' + BG_SELF[s];
+  }
+  if (r.bg_years !== undefined && r.bg_years !== '' && !(typeof r.bg_years === 'number' && r.bg_years >= 0 && r.bg_years <= 99)) {
+    return 'bad bg_years';
+  }
   if (b.trials.length < 1 || b.trials.length > MAX_TRIALS) return 'bad number of trials';
   for (var i = 0; i < b.trials.length; i++) {
     var t = b.trials[i];
@@ -117,13 +133,21 @@ function validate_(b) {
   return '';
 }
 
-/** Returns the tab, creating it with a header row if needed. */
+/**
+ * Returns the tab, creating it with a header row if needed. A tab made by an
+ * older version of this script gets the newer column names added to its header.
+ */
 function sheet_(ss, name, columns) {
   var sh = ss.getSheetByName(name);
   if (!sh) {
     sh = ss.insertSheet(name);
     sh.appendRow(columns);
     sh.setFrozenRows(1);
+    return sh;
+  }
+  var width = sh.getLastColumn();
+  if (width < columns.length) {
+    sh.getRange(1, width + 1, 1, columns.length - width).setValues([columns.slice(width)]);
   }
   return sh;
 }

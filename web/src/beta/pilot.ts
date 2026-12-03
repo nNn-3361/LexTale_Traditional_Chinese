@@ -3,7 +3,7 @@
  * pilot data without a server of our own.
  *
  *   consent (+ optional participant code) -> test (beta/run-test.ts)
- *   -> results sent to the team's Google Sheet -> thanks and score
+ *   -> background questions (all optional) -> results sent to the team's Google Sheet -> thanks and score
  *
  * Participants never see which items they got wrong. Build-time settings
  * (see docs/pilot-hosting.md):
@@ -76,6 +76,52 @@ function askConsent(): Promise<string | null> {
   });
 }
 
+const SELF_KEYS = ["overall", "listening", "speaking", "reading", "writing"] as const;
+
+/** Background questions after the test (see store.Background). Every question can be skipped. */
+function askBackground(): Promise<store.Background> {
+  const options = (list: [string, string][]) =>
+    `<option value="">${text.skip}</option>` + list.map(([v, l]) => `<option value="${v}">${l}</option>`).join("");
+  const scale = `<option value="">${text.skip}</option>` + Array.from({ length: 10 }, (_, k) => `<option>${k + 1}</option>`).join("");
+  const select = (id: string, label: string, opts: string) =>
+    `<label class="field" for="${id}"><span>${label}</span><select id="${id}">${opts}</select></label>`;
+  return new Promise((resolve) => {
+    show(`
+      <div class="box"><h2>${text.backgroundTitle}</h2>${text.backgroundIntro}</div>
+      <form id="bg-form" class="panel stack-s">
+        ${select("bg-l1", text.bgL1, options(text.l1Options))}
+        ${select("bg-script", text.bgScript, options(text.scriptOptions))}
+        <label class="field" for="bg-years"><span>${text.bgYears}</span>
+          <input id="bg-years" inputmode="decimal" maxlength="4" autocomplete="off" pattern="\\d{1,2}(\\.\\d)?">
+          <small class="muted">${text.bgYearsHint}</small>
+        </label>
+        ${text.bgSelfIntro}
+        ${SELF_KEYS.map((k) => select(`bg-self-${k}`, text.bgSelf[k], scale)).join("")}
+        ${select("bg-cert", text.bgCert, options(text.certOptions))}
+        <div class="row"><button class="btn primary" type="submit">${text.submit}</button></div>
+      </form>`);
+    const form = document.getElementById("bg-form") as HTMLFormElement;
+    form.addEventListener("submit", (e) => {
+      e.preventDefault();
+      const val = (id: string) => (document.getElementById(id) as HTMLInputElement | HTMLSelectElement).value.trim();
+      const int = (id: string) => (val(id) ? Number(val(id)) : null);
+      const y = val("bg-years");
+      const years = y && /^\d{1,2}(\.\d)?$/.test(y) ? Number(y) : null;
+      resolve({
+        l1: val("bg-l1"),
+        script: val("bg-script"),
+        years,
+        self_overall: int("bg-self-overall"),
+        self_listening: int("bg-self-listening"),
+        self_speaking: int("bg-self-speaking"),
+        self_reading: int("bg-self-reading"),
+        self_writing: int("bg-self-writing"),
+        cert: val("bg-cert"),
+      });
+    });
+  });
+}
+
 async function deliver(run: store.RunRecord, byId: Map<string, Item>) {
   show(text.saving);
   let result = await sendRun(run, byId);
@@ -117,6 +163,7 @@ async function main() {
   app.hidden = true;
   stage.hidden = false;
   const trials = await runTest(stage, plan);
+  const background = await askBackground();
   const run: store.RunRecord = {
     id: store.newRunId(),
     createdAt: new Date().toISOString(),
@@ -127,6 +174,7 @@ async function main() {
     trials,
     participant: participant || undefined,
     consentVersion: CONSENT_VERSION,
+    background,
   };
   // Backup copy in this browser, in case sending fails and the page is closed.
   await store.saveRun(run);

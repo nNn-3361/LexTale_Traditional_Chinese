@@ -78,6 +78,18 @@ The sheet gets two tabs, created on the first result:
 - `runs`: one row per finished test, with the scores the page computed
   (averaged score, real and pseudo percent correct, Ghent score (hits - 2 x false alarms), d', mean
   RT of correct answers), the consent text version and the browser's user agent.
+  Since 2026-12-03 (consent `draft-1`) it also has the answers to the optional
+  background questions asked after the test, as short codes and numbers, never
+  free text: `bg_l1` (native language), `bg_script` (traditional, simplified,
+  both, none), `bg_years` (years learning or using Chinese; native speakers give
+  their age), `bg_self_overall`, `bg_self_listening`, `bg_self_speaking`,
+  `bg_self_reading`, `bg_self_writing` (self-ratings 1-10) and `bg_cert`
+  (highest TOCFL or HSK level). They follow LEXTALE_CH's post-test
+  questionnaire (Chan & Chang, 2018), plus script and test level. Empty means
+  not answered. The script must be redeployed (Deploy > Manage deployments >
+  Edit > New version) for these columns to be saved; it adds the new column
+  names to an existing `runs` tab by itself. With an older deployment the test
+  still works, but the answers are dropped.
 
 ### Summary tab (optional)
 
