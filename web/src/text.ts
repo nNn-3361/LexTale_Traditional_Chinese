@@ -9,7 +9,7 @@
  * server together, so every run records which text the participant agreed to.
  */
 
-export const CONSENT_VERSION = "draft-1";
+export const CONSENT_VERSION = "draft-2";
 
 const both = (zh: string, en: string) => `<p>${zh}</p><p class="en">${en}</p>`;
 
@@ -24,8 +24,8 @@ export const text = {
     <div class="box">
       <h2>研究同意書 / Consent</h2>
       ${both(
-        "本測驗約需數分鐘。我們會記錄你的作答與反應時間，以及測驗後幾個背景問題的回答（母語、學習中文的時間、自評中文程度等，都可以不回答）。資料只用於研究，並以匿名方式分析。你可以隨時關閉頁面停止作答。",
-        "This test takes a few minutes. We record your answers and response times, and your answers to a few background questions after the test (native language, time learning Chinese, self-rated Chinese level and so on; every question can be skipped). The data is used for research only and is analysed anonymously. You can stop at any time by closing the page.",
+        "本測驗約需數分鐘。我們會記錄你的作答與反應時間，以及測驗前幾個背景問題的回答（母語、學習中文的時間、自評中文程度等，可以整個跳過）。資料只用於研究，並以匿名方式分析。你可以隨時關閉頁面停止作答。",
+        "This test takes a few minutes. We record your answers and response times, and your answers to a few background questions before the test (native language, time learning Chinese, self-rated Chinese level and so on; you can skip them). The data is used for research only and is analysed anonymously. You can stop at any time by closing the page.",
       )}
     </div>`,
   agree: "我同意 / I agree",
@@ -60,11 +60,12 @@ export const text = {
   correct: "正確 / Correct",
   wrong: "錯誤 / Wrong",
 
-  backgroundTitle: "最後幾個問題 / A few last questions",
+  backgroundTitle: "開始前的幾個問題 / A few questions before the test",
   backgroundIntro: both(
-    "測驗已完成。請回答以下問題，幫助我們分析結果。每一題都可以選「不回答」。",
-    "The test is finished. Please answer these questions; they help us analyse the results. You can skip any question.",
+    "這些問題可以幫助我們分析結果，但不是必填。可以只回答部分題目，或按「跳過」直接開始測驗。",
+    "These questions help us analyse the results, but they are optional. Answer any of them, or press “Skip” to go straight to the test.",
   ),
+  skipAll: "跳過 / Skip",
   skip: "不回答 / Prefer not to say",
   bgL1: "你的母語 / Your native language",
   bgScript: "你平常主要讀哪一種中文字？ / Which Chinese characters do you mostly read?",

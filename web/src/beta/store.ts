@@ -36,12 +36,12 @@ export interface RunRecord {
   /** Pilot page only: code given by the researcher (never a name), and the consent text version agreed to. */
   participant?: string;
   consentVersion?: string;
-  /** Pilot page only: answers to the background questions after the test (all optional). */
+  /** Pilot page only: answers to the background questions before the test (all optional). */
   background?: Background;
 }
 
 /**
- * Background questions asked after the test, modelled on LEXTALE_CH's
+ * Background questions asked before the test (moved there on 2026-12-03; LEXTALE_CH asks them after), modelled on LEXTALE_CH's
  * post-test questionnaire (Chan & Chang, 2018): native language, years of
  * learning or using Chinese, and self-ratings (1-10) of overall proficiency and
  * of listening, speaking, reading and writing. Script and proficiency test
