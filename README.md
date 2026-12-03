@@ -85,7 +85,7 @@ The team made its own set of real and pseudo-characters with the pseudo-characte
 | Real characters | 90 |
 | Pseudo-characters | 45 (of 129 made in seven batches, 56 were removed because they already exist in Unicode and 28 after team review) |
 
-How the real characters were chosen, and which pseudo-characters use legal or illegal component positions, will be described here [TBD]. Every item is marked `review_status = pending`. The items to check first are listed in [`stimuli/sets/pilot-v2/README.md`](stimuli/sets/pilot-v2/README.md).
+The corpus frequency of every real character (MOE 2012-2015 tables, LEXTALE_CH frequency bands) is in `stimuli/sets/pilot-v2/real_frequency.csv`; 39 of the 90 are below 1 per million and 8 do not occur in the corpus (see the set README). The criteria the team used to choose the real characters, and which pseudo-characters use legal or illegal component positions, will be described here [TBD]. Every item is marked `review_status = pending`. The items to check first are listed in [`stimuli/sets/pilot-v2/README.md`](stimuli/sets/pilot-v2/README.md).
 
 ### Test length and ratio (decided 2026-11-23)
 

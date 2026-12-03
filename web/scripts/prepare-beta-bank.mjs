@@ -53,6 +53,17 @@ const rows = body.map((cells) => {
 // (the layout of the pseudo-character maker's ZIP).
 const imageDir = existsSync(join(setDir, "images")) ? join(setDir, "images") : setDir;
 
+// Corpus frequency of the real items, if the set has it (real_frequency.csv,
+// written by the set's real_frequency.py). Joined by item_id.
+const freq = new Map();
+if (existsSync(join(setDir, "real_frequency.csv"))) {
+  const [fh, ...fb] = parseCsv(readFileSync(join(setDir, "real_frequency.csv"), "utf8").replace(/^\uFEFF/, ""));
+  for (const cells of fb) {
+    const f = Object.fromEntries(fh.map((h, i) => [h, cells[i]]));
+    freq.set(f.item_id, f);
+  }
+}
+
 const num = (v) => (v === undefined || v === "" ? null : Number(v));
 
 rmSync(outDir, { recursive: true, force: true });
@@ -68,8 +79,8 @@ const items = rows.map((r) => {
     lexicality: r.lexicality,
     type: r.item_type || r.lexicality,
     batch: num(r.batch),
-    band: r.freq_band || "",
-    perMillion: num(r.per_million),
+    band: r.freq_band || freq.get(r.item_id)?.freq_band || "",
+    perMillion: num(r.per_million || freq.get(r.item_id)?.per_million),
     char: r.char || "",
     sources: r.lexicality === "pseudo" ? [r.source_a, r.source_b].filter(Boolean).join("+") : "",
     ids: r.ids || "",
