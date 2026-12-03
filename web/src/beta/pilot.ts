@@ -2,8 +2,8 @@
  * Pilot page: the participant-facing test page, for collecting
  * pilot data without a server of our own.
  *
- *   consent (+ optional participant code) -> test (beta/run-test.ts)
- *   -> background questions (all optional) -> results sent to the team's Google Sheet -> thanks and score
+ *   consent (+ optional participant code) -> background questions (optional,
+ *   can be skipped) -> test (beta/run-test.ts) -> results sent to the team's Google Sheet -> thanks and score
  *
  * Participants never see which items they got wrong. Build-time settings
  * (see docs/pilot-hosting.md):
@@ -78,7 +78,7 @@ function askConsent(): Promise<string | null> {
 
 const SELF_KEYS = ["overall", "listening", "speaking", "reading", "writing"] as const;
 
-/** Background questions after the test (see store.Background). Every question can be skipped. */
+/** Background questions before the test (see store.Background). Every question, or the whole form, can be skipped. */
 function askBackground(): Promise<store.Background> {
   const options = (list: [string, string][]) =>
     `<option value="">${text.skip}</option>` + list.map(([v, l]) => `<option value="${v}">${l}</option>`).join("");
@@ -87,7 +87,9 @@ function askBackground(): Promise<store.Background> {
     `<label class="field" for="${id}"><span>${label}</span><select id="${id}">${opts}</select></label>`;
   return new Promise((resolve) => {
     show(`
-      <div class="box"><h2>${text.backgroundTitle}</h2>${text.backgroundIntro}</div>
+      <div class="box"><h2>${text.backgroundTitle}</h2>${text.backgroundIntro}
+        <div class="row"><button class="btn" type="button" id="bg-skip-top">${text.skipAll}</button></div>
+      </div>
       <form id="bg-form" class="panel stack-s">
         ${select("bg-l1", text.bgL1, options(text.l1Options))}
         ${select("bg-script", text.bgScript, options(text.scriptOptions))}
@@ -98,9 +100,27 @@ function askBackground(): Promise<store.Background> {
         ${text.bgSelfIntro}
         ${SELF_KEYS.map((k) => select(`bg-self-${k}`, text.bgSelf[k], scale)).join("")}
         ${select("bg-cert", text.bgCert, options(text.certOptions))}
-        <div class="row"><button class="btn primary" type="submit">${text.submit}</button></div>
+        <div class="row">
+          <button class="btn primary" type="submit">${text.submit}</button>
+          <button class="btn" type="button" id="bg-skip">${text.skipAll}</button>
+        </div>
       </form>`);
     const form = document.getElementById("bg-form") as HTMLFormElement;
+    const skip = () =>
+      resolve({
+        l1: "",
+        script: "",
+        years: null,
+        self_overall: null,
+        self_listening: null,
+        self_speaking: null,
+        self_reading: null,
+        self_writing: null,
+        cert: "",
+      });
+    // A skip button at the top, so nobody has to scroll down to skip, and one next to Submit.
+    document.getElementById("bg-skip-top")!.addEventListener("click", skip);
+    document.getElementById("bg-skip")!.addEventListener("click", skip);
     form.addEventListener("submit", (e) => {
       e.preventDefault();
       const val = (id: string) => (document.getElementById(id) as HTMLInputElement | HTMLSelectElement).value.trim();
@@ -159,11 +179,11 @@ async function main() {
     return;
   }
 
+  const background = await askBackground();
   const plan = planRun(bank.items, SET, true);
   app.hidden = true;
   stage.hidden = false;
   const trials = await runTest(stage, plan);
-  const background = await askBackground();
   const run: store.RunRecord = {
     id: store.newRunId(),
     createdAt: new Date().toISOString(),

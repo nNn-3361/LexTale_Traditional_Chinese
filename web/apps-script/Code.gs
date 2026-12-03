@@ -25,7 +25,7 @@ var TRIAL_COLUMNS = [
 var RUN_COLUMNS = [
   'run_id', 'created_at', 'received_at', 'label', 'participant_code', 'set', 'bank_set', 'consent_version',
   'n_trials', 'avg_pct', 'real_pct', 'pseudo_pct', 'ghent', 'd_prime', 'mean_rt_correct_ms', 'user_agent',
-  // Background questions after the test (added 2026-12-03, consent draft-1). Empty when not answered.
+  // Background questions (added 2026-12-03, consent draft-1; asked before the test since draft-2). Empty when not answered.
   'bg_l1', 'bg_script', 'bg_years', 'bg_self_overall', 'bg_self_listening', 'bg_self_speaking',
   'bg_self_reading', 'bg_self_writing', 'bg_cert',
 ];

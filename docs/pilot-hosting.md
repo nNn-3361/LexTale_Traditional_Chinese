@@ -79,7 +79,8 @@ The sheet gets two tabs, created on the first result:
   (averaged score, real and pseudo percent correct, Ghent score (hits - 2 x false alarms), d', mean
   RT of correct answers), the consent text version and the browser's user agent.
   Since 2026-12-03 (consent `draft-1`) it also has the answers to the optional
-  background questions asked after the test, as short codes and numbers, never
+  background questions, asked before the test since consent `draft-2` (after
+  the test in `draft-1`); a "跳過 / Skip" button skips them all, as short codes and numbers, never
   free text: `bg_l1` (native language), `bg_script` (traditional, simplified,
   both, none), `bg_years` (years learning or using Chinese; native speakers give
   their age), `bg_self_overall`, `bg_self_listening`, `bg_self_speaking`,
