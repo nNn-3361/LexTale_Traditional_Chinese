@@ -166,6 +166,42 @@ new IDs P125-P129 in file order. Three already exist in Unicode and were left ou
 
 The other two were added: P125 (⿰歹其), P128 (⿰忄而). 45 pseudo-characters remain in total.
 
+## Corpus frequency of the real characters (2026-12-03)
+
+`real_frequency.csv` gives, for each real item, its count in the Ministry of Education /
+National Academy for Educational Research character frequency tables of the 常用語詞調查 for
+2012-2015 (民國101-104年), pooled over the four years (7,539,150 characters), the frequency per
+million, the LEXTALE_CH frequency band, and the count per year. `real_frequency.py` writes it:
+`python3 real_frequency.py <moe csv folder>`, with the CSV folder
+`教育部2011-2015常用字頻、詞頻表/2011-2015/csv/` of https://github.com/irvin/moe-common-phrases-of-zhtw
+(commit `08977555`). The same source was used by the earlier draft set. The tables are not
+openly licensed; only the counts of our 90 characters are stored here (see Open issues in the
+main README). The pilot and analysis pages read the band and per-million columns from this file.
+
+The team chose the real characters without recording a frequency target, so this only describes
+the set afterwards. Compared with the 90 real characters of LEXTALE_CH's pilot pool
+(Chan & Chang, 2018, Table 1, frequencies from Da, 2004):
+
+| Band (per million) | This set | LEXTALE_CH pilot pool |
+| --- | --- | --- |
+| > 100 | 6 | 2 |
+| 20-100 | 6 | 8 |
+| 10-20 | 8 | 17 |
+| 5-10 | 9 | 14 |
+| 1-5 | 22 | 23 |
+| < 1 | 39 | 26 |
+
+Our set has more characters below 1 per million. One occurrence in this corpus is already
+0.13 per million, because it is much smaller than Da (2004) (about 193 million characters),
+so the lowest band is measured less precisely.
+
+Eight real items do not occur in the corpus at all: R062 鯇, R063 氖, R080 嬡, R082 騂,
+R085 蹔, R086 皷, R087 萻, R090 閿. Two of them look like variant forms of common characters
+(蹔 of 暫, 皷 of 鼓) [Unverified, confidence 85%; check the MOE Dictionary of Chinese Character
+Variants, https://dict.variants.moe.edu.tw/]. Native speakers may reject such items as "not a
+real character". The team should check these eight first; the pilot data (percent "real"
+among native speakers) will also show it.
+
 ## Review before the pilot [TBD]
 
 Every item must be checked by a person (see the maker's README). Items to look at first,
