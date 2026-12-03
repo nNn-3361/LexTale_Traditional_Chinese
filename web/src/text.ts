@@ -48,7 +48,7 @@ export const text = {
         "是真字：按 <kbd>F</kbd> 或點左邊的按鈕。不是真字：按 <kbd>J</kbd> 或點右邊的按鈕。",
         "Real character: press <kbd>F</kbd> or tap the left button. Not a real character: press <kbd>J</kbd> or tap the right button.",
       )}
-      ${both("請盡量又快又準確。不確定的時候，請選「不是真字」。", "Answer as quickly and accurately as you can. If you are not sure, choose “not a real character”.")}
+      ${both("不用趕時間，請以準確為主，也不要查字典。不確定的時候，請選「不是真字」。", "There is no time pressure: take the time you need and aim to be accurate, and do not look anything up. If you are not sure, choose “not a real character”.")}
     </div>`,
   ],
   practiceStart: both("先做幾題練習。按任意鍵或點下方按鈕開始。", "First, a few practice items."),
