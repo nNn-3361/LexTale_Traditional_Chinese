@@ -36,6 +36,28 @@ export interface RunRecord {
   /** Pilot page only: code given by the researcher (never a name), and the consent text version agreed to. */
   participant?: string;
   consentVersion?: string;
+  /** Pilot page only: answers to the background questions after the test (all optional). */
+  background?: Background;
+}
+
+/**
+ * Background questions asked after the test, modelled on LEXTALE_CH's
+ * post-test questionnaire (Chan & Chang, 2018): native language, years of
+ * learning or using Chinese, and self-ratings (1-10) of overall proficiency and
+ * of listening, speaking, reading and writing. Script and proficiency test
+ * level are added for a Traditional Chinese test. Every value is a short code
+ * or a number, never free text; "" means not answered.
+ */
+export interface Background {
+  l1: string;
+  script: string;
+  years: number | null;
+  self_overall: number | null;
+  self_listening: number | null;
+  self_speaking: number | null;
+  self_reading: number | null;
+  self_writing: number | null;
+  cert: string;
 }
 
 const LOCAL_KEY = "lextale-beta-runs-v1";

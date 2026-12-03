@@ -35,6 +35,7 @@ export function payload(run: RunRecord, items: Map<string, Item>) {
       ghent: r(s.ghent, 2),
       d_prime: r(s.dPrime, 3),
       mean_rt_correct_ms: r(s.meanRtCorrect, 0),
+      ...background(run),
     },
     trials: run.trials.map((t, k) => {
       const item = items.get(t.i);
@@ -49,6 +50,23 @@ export function payload(run: RunRecord, items: Map<string, Item>) {
         source: t.s,
       };
     }),
+  };
+}
+
+/** Background answers as flat run columns ("" when not asked or not answered). */
+function background(run: RunRecord) {
+  const b = run.background;
+  const v = <T>(x: T | null | undefined) => (x === null || x === undefined ? "" : x);
+  return {
+    bg_l1: v(b?.l1),
+    bg_script: v(b?.script),
+    bg_years: v(b?.years),
+    bg_self_overall: v(b?.self_overall),
+    bg_self_listening: v(b?.self_listening),
+    bg_self_speaking: v(b?.self_speaking),
+    bg_self_reading: v(b?.self_reading),
+    bg_self_writing: v(b?.self_writing),
+    bg_cert: v(b?.cert),
   };
 }
 
