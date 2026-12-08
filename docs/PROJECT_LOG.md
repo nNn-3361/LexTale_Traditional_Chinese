@@ -2,6 +2,7 @@
 
 One line per change: date, summary, pull request. Newest first.
 
+- 2026-12-08: Team review removed 3 pseudo-characters (P014, P104, P111), so the set has 90 real and 42 pseudo items. (#46)
 - 2026-12-03: Test instructions no longer ask for speed ("不用趕時間，請以準確為主"), as in LEXTALE_CH, so scores reflect character knowledge and can be compared with it; RTs are still recorded (team decision). (#44)
 - 2026-12-03: Pilot page asks the optional background questions before the test instead of after, with a "跳過 / Skip" button for the whole form (team request); consent text updated (version draft-2). No sheet change. (#45)
 - 2026-12-03: Pilot page asks optional background questions after the test (native language, script, years of Chinese, self-ratings 1-10 overall and for the four skills, TOCFL/HSK level), following LEXTALE_CH; saved as new columns of the runs tab; consent text mentions them (version draft-1). The Apps Script must be redeployed. (#42)

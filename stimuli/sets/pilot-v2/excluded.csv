@@ -8,6 +8,7 @@ P007,伍,皮,exists_in_unicode,佊,U+4F4A,fake words/items_1.csv,P007
 P008,胖,鋅,exists_in_unicode,𦛛,U+266DB,fake words/items_5.csv,P001
 P010,米,馬,team_review,,,fake words/items_1.csv,P010
 P011,體,活,exists_in_unicode,䯏,U+4BCF,fake words/items_2.csv,P011
+P014,祕,晴,team_review,,,fake words/items_5.csv,P002
 P015,打,紀,exists_in_unicode,𢩵,U+22A75,fake words/items_6.csv,P002
 P017,歉,估,team_review,,,fake words/items_1.csv,P017
 P018,踢,賣,team_review,,,fake words/items_1.csv,P018
@@ -71,9 +72,11 @@ P097,吃,棟,exists_in_unicode,㖦,U+35A6,pseudo-characters 4/items.csv,P017
 P098,慢,牧,exists_in_unicode,𤛔,U+246D4,pseudo-characters 4/items.csv,P018
 P101,跳,肋,exists_in_unicode,𧾼,U+27FBC,pseudo-characters 4/items.csv,P022
 P102,聆,裡,exists_in_unicode,𦕸,U+26578,pseudo-characters 4/items.csv,P023
+P104,氣,錦,team_review,,,pseudo-characters 4/items.csv,P025
 P105,談,桿,exists_in_unicode,䛞,U+46DE,pseudo-characters 4/items.csv,P026
 P107,戴,鉬,exists_in_unicode,𥅰,U+25170,pseudo-characters 4/items.csv,P030
 P109,髊,聒,exists_in_unicode,䯏,U+4BCF,pseudo-characters 5/items.csv,P002
+P111,待,僋,team_review,,,pseudo-characters 5/items.csv,P004
 P115,讀,螳,exists_in_unicode,𧔖,U+27516,pseudo-characters 6/items.csv,P001
 P116,籽,拚,exists_in_unicode,𥹇,U+25E47,pseudo-characters 6/items.csv,P009
 P117,封,錦,exists_in_unicode,𨩥,U+28A65,pseudo-characters 6/items.csv,P013

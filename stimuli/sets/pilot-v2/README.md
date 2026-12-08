@@ -6,7 +6,7 @@ The team's own item set, made with the pseudo-character maker
 | Type | Items | IDs |
 | --- | --- | --- |
 | Real characters | 90 | R001-R090 |
-| Pseudo-characters | 45 | P006-P128, with gaps (see below) |
+| Pseudo-characters | 42 | P006-P128, with gaps (see below) |
 
 All images are 400 x 400 transparent PNGs rendered in Noto Serif TC by the maker.
 
@@ -71,6 +71,9 @@ P046, P047, P049. 20 pseudo-characters remain.
 On 2026-11-18 a second review removed 13 more: P038, P044, P066, P067, P069, P070, P074, P075,
 P076, P077, P080, P085, P089 (also in `TEAM_REMOVED`). The team also deleted their PNGs from
 the team's source folders; their CSV rows are kept, because the script reads them.
+
+On 2026-12-08 a third review removed 3 more: P014 (祕+晴), P104 (氣+錦) and P111 (待+僋)
+(also in `TEAM_REMOVED`, reason `team_review` in `excluded.csv`). 42 pseudo-characters remain.
 
 ## Second batch (2026-11-18)
 
@@ -212,8 +215,6 @@ found while merging (component readings are from the images and may be wrong):
 - P009 (住 over 灬) looks close to 焦.
 - P094 (族+談, 言 with the right part of 族) differs from the real character 誒 only in the top
   of its right part.
-- P104 (氣+錦, 气 around 帛) has small leftover marks below 帛 and at the left edge
-  [Unverified, confidence 70%; found by an automatic search for small separate ink spots].
 - P114 (盤+愛, 般 over 夂) looks close to the real character 媻 (般 over 女).
-- The set has 90 real and 45 pseudo items, not 1:1 [TBD: the team decides the ratio; LEXTALE_CH
+- The set has 90 real and 42 pseudo items, not 1:1 [TBD: the team decides the ratio; LEXTALE_CH
   uses 60 real and 30 pseudo in its final test].
