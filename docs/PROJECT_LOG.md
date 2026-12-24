@@ -2,7 +2,7 @@
 
 One line per change: date, summary, pull request. Newest first.
 
-- 2026-12-24: Real characters cut from 90 to 60 test items plus 2 practice-only items (懿, 鑫); 28 left out (8 not in the MOE corpus, 5 name characters, 15 rare shared-form); characters whose Traditional and Simplified forms differ are preferred (26 of 60, list in real_forms.csv). Each pilot run now uses all 60 real items. (#PR)
+- 2026-12-24: Real characters cut from 90 to 60 test items plus 2 practice-only items (懿, 鑫); 28 left out (8 not in the MOE corpus, 5 name characters, 15 rare shared-form); characters whose Traditional and Simplified forms differ are preferred (26 of 60, list in real_forms.csv). Each pilot run now uses all 60 real items. (#48)
 - 2026-12-08: Team review removed 3 pseudo-characters (P014, P104, P111), so the set has 90 real and 42 pseudo items. (#46)
 - 2026-12-13: README item bank table now says 42 pseudo-characters (31 removed after team review), matching the set after #46. (#47)
 - 2026-12-03: Test instructions no longer ask for speed ("不用趕時間，請以準確為主"), as in LEXTALE_CH, so scores reflect character knowledge and can be compared with it; RTs are still recorded (team decision). (#44)
