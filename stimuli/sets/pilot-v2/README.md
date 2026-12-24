@@ -217,7 +217,7 @@ among native speakers) will also show it.
 The test uses exactly 60 real characters, so the 90 were cut down to 60 test items and 2 practice
 items; the other 28 are left out (`excluded.csv`, images removed; they are still in the git
 history). The selection was made with an AI assistant at the user's request and must be checked by
-the team in review.
+a person before it is merged.
 
 Why the form matters: in the pilot, Traditional and Simplified readers take both this test and
 LEXTALE_CH, and we expect Traditional readers to do better on this test. A character written the
@@ -276,7 +276,7 @@ At the user's request, 30 new real characters were added as R091-R120, so the pi
 real test items (plus the 2 practice items), like LEXTALE_CH's pilot pool of 90. Each pilot run
 draws 60 of the 90 real and 30 of the 42 pseudo items at random, and the final 60 are to be chosen
 from the pilot data. The characters were chosen by an AI assistant with the criteria below and
-must be checked by the team.
+must be checked by a person.
 
 R091-R120: 釣 罷 頃 窺 飢 楓 詠 莖 紡 樁 馴 紳 箏 棗 啞 貯 詫 鋤 絹 窪 莢 狽 殞 紈 慍 蟄 猙 芻 澗 蒔
 
@@ -333,4 +333,4 @@ found while merging (component readings are from the images and may be wrong):
 - P094 (族+談, 言 with the right part of 族) differs from the real character 誒 only in the top
   of its right part.
 - P114 (盤+愛, 般 over 夂) looks close to the real character 媻 (般 over 女).
-- The 60 real characters were chosen on 2026-12-24 (see above); the team should check the choice.
+- The 60 real characters were chosen on 2026-12-24 (see above); check the choice before merging.
