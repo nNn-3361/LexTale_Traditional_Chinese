@@ -2,7 +2,7 @@
 
 A short, character-based lexical decision test for Traditional Chinese, developed by a research team at National Taipei University of Technology (Taipei Tech). Test takers see one character at a time and decide whether it is a real character or not. The goal is a test of a few minutes that gives Chinese language teachers and researchers a quick estimate of a person's Chinese proficiency.
 
-> **Status (2026-11-23): development, before the pilot.** The team's own item set (60 real test items, 2 real practice items, 42 pseudo) has been added and is waiting for review. Each test has 90 items, 60 real and 30 pseudo (team decision, 2026-11-23). No participant data has been collected. The final item selection, the main score, and validity are not settled.
+> **Status (2026-11-23): development, before the pilot.** The team's own item set (90 real test items, 2 real practice items, 42 pseudo) has been added and is waiting for review. Each test has 90 items, 60 real and 30 pseudo (team decision, 2026-11-23). No participant data has been collected. The final item selection, the main score, and validity are not settled.
 
 ---
 
@@ -48,7 +48,7 @@ Made by the team between 2026-11-06 and 2026-11-11:
 | Area | State |
 | --- | --- |
 | Pseudo-character maker tool | Done (`stimuli/tools/pseudo-character-maker/`). |
-| Pilot item pool | Team-made set in `stimuli/sets/pilot-v2/` (60 real test items, 2 real practice items, 42 pseudo); manual review not finished. |
+| Pilot item pool | Team-made set in `stimuli/sets/pilot-v2/` (90 real test items, 2 real practice items, 42 pseudo); manual review not finished. |
 | Pilot page (no server) | Live on GitHub Pages since 2026-11-23: https://nnn-3361.github.io/LexTale_Traditional_Chinese/ . Results go to the team's Google Sheet; a test run on 2026-11-23 confirmed this. |
 | Item analysis page | `analysis.html` on the same site, for researchers (see below). It replaced the beta page, which was removed on 2026-11-23 (team decision). |
 | Full system (FastAPI + MySQL) | Skeleton done. Not deployed; no server. |
@@ -82,10 +82,10 @@ The team made its own set of real and pseudo-characters with the pseudo-characte
 
 | Type | Items |
 | --- | --- |
-| Real characters | 60 test items and 2 practice items (chosen from 90 on 2026-12-24) |
+| Real characters | 90 test items and 2 practice items (60 chosen from the team's 90 and 30 added on 2026-12-24) |
 | Pseudo-characters | 42 (of 129 made in seven batches, 56 were removed because they already exist in Unicode and 31 after team review) |
 
-The corpus frequency of every real character (MOE 2012-2015 tables, LEXTALE_CH frequency bands) is in `stimuli/sets/pilot-v2/real_frequency.csv`. The 60 real test items were chosen from the team's 90 on 2026-12-24: characters that do not occur in the corpus were left out, characters whose Traditional and Simplified forms differ were preferred (26 of the 60), and a spread over the frequency bands was kept (criteria and the 34 shared-form characters kept are in the set README). The criteria the team used to choose the original 90 real characters, and which pseudo-characters use legal or illegal component positions, will be described here [TBD]. Every item is marked `review_status = pending`. The items to check first are listed in [`stimuli/sets/pilot-v2/README.md`](stimuli/sets/pilot-v2/README.md).
+The corpus frequency of every real character (MOE 2012-2015 tables, LEXTALE_CH frequency bands) is in `stimuli/sets/pilot-v2/real_frequency.csv`. The 60 real test items were chosen from the team's 90 on 2026-12-24: characters that do not occur in the corpus were left out, characters whose Traditional and Simplified forms differ were preferred (26 of the 60), and a spread over the frequency bands was kept. 30 more real characters were then added (R091-R120), chosen by frequency band, stroke count and structure to match LEXTALE_CH's pilot pool and the 60; all 30 differ between Traditional and Simplified. Criteria are in the set README. The criteria the team used to choose the original 90 real characters, and which pseudo-characters use legal or illegal component positions, will be described here [TBD]. Every item is marked `review_status = pending`. The items to check first are listed in [`stimuli/sets/pilot-v2/README.md`](stimuli/sets/pilot-v2/README.md).
 
 ### Test length and ratio (decided 2026-11-23)
 
@@ -93,7 +93,7 @@ The team decided on 90 items per test with real : pseudo = 2 : 1, that is 60 rea
 
 How the 90 items are chosen:
 
-- **Pilot (now).** Each run uses all 60 real test items and draws 30 pseudo items at random from the item set (since 2026-12-24; before that, 60 of 90 real items were drawn) (set choice `form90`, `FORM_REAL` / `FORM_PSEUDO` and `planRun` in `web/src/beta/bank.ts`, added in #29). Every run keeps the 2:1 ratio, and every item in the set, which is still being changed, gets pilot data. The item IDs of each run are stored with its answers. This is the only choice on the pilot page.
+- **Pilot (now).** Each run draws 60 real and 30 pseudo items at random from the item set (90 real test items since 2026-12-24; 懿 and 鑫 are fixed practice items) (set choice `form90`, `FORM_REAL` / `FORM_PSEUDO` and `planRun` in `web/src/beta/bank.ts`, added in #29). Every run keeps the 2:1 ratio, and every item in the set, which is still being changed, gets pilot data. The item IDs of each run are stored with its answers. This is the only choice on the pilot page.
 - **Final test (planned).** One fixed set of 60 real and 30 pseudo items, chosen from the pilot data with classical item analysis (percent correct, point-biserial correlation) and item response theory (IRT), keeping items with good discrimination and a wide range of difficulty [TBD].
 
 ## Scoring

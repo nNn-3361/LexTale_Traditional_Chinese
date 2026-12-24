@@ -1,8 +1,12 @@
 import csv, shutil, sys, os
 src = sys.argv[1]; out = sys.argv[2]
 # Folders of the later pseudo-character batches ("pseudo-characters 2" to "pseudo-characters 7":
-# each one items.csv plus images), in order.
-later_dirs = sys.argv[3:]
+# each one items.csv plus images), in order, then the folder of the second real batch
+# ("real characters 2": the maker's export of 30 real characters, 2026-12-24).
+later_dirs = sys.argv[3:9]
+real2_dir = sys.argv[9]
+# Second real batch: maker IDs R001-R030 become R091-R120, in file order.
+REAL2 = '釣罷頃窺飢楓詠莖紡樁馴紳箏棗啞貯詫鋤絹窪莢狽殞紈慍蟄猙芻澗蒔'
 def rows(p): return list(csv.DictReader(open(os.path.join(src, p), encoding='utf-8-sig')))
 real_order2 = '毽鯇氖懿葳玨掂賅蚺綪哏蒿要的是枋輯蒻粵嬡鑫騂酢恬蹔皷萻孖釗閿'
 # final pseudo id -> (file, original id); derived from image modification times and a visual check
@@ -89,6 +93,12 @@ assert sorted(r2) == sorted(real_order2)
 for n, r in enumerate(r1 + [r2[c] for c in real_order2], 1):
     r = dict(r); r['source_file'] = 'real words/' + ('items_1.csv' if n <= 60 else 'items_2.csv'); r['source_item_id'] = r['item_id']
     out_rows.append(r | {'item_id': f'R{n:03d}', 'image': f'R{n:03d}.png'})
+b = list(csv.DictReader(open(os.path.join(real2_dir, 'items.csv'), encoding='utf-8-sig')))
+assert ''.join(r['char'] for r in b) == REAL2 and [r['item_id'] for r in b] == [f'R{k:03d}' for k in range(1, 31)]
+for k, r in enumerate(b, 91):
+    r = dict(r); r['source_file'] = 'real characters 2/items.csv'; r['source_item_id'] = r['item_id']
+    r['_img'] = os.path.join(real2_dir, r['image'])
+    out_rows.append(r | {'item_id': f'R{k:03d}', 'image': f'R{k:03d}.png'})
 pf = {f: {r['item_id']: r for r in rows('fake words/' + f)} for f in ['items_1.csv','items_2.csv','items_3.csv','items_4.csv','items_5.csv','items_6.csv']}
 used = set()
 for k in range(1, 66):
@@ -125,6 +135,6 @@ with open(os.path.join(out, 'items.csv'), 'w', encoding='utf-8-sig', newline='')
         r = {c: (r.get(c) or '') for c in cols}; r['review_status'] = 'pending'
         r['role'] = 'practice' if r['item_id'] in REAL_PRACTICE else 'test'; w.writerow(r)
 for r in out_rows:
-    d = 'real words' if r['item_id'][0] == 'R' else 'fake words'
+    d = 'real words' if r['item_id'][0] == 'R' else 'fake words'  # unless r['_img'] is set
     shutil.copyfile(r.get('_img') or os.path.join(src, d, r['image']), os.path.join(out, 'images', r['image']))
 print(len(out_rows), 'rows')

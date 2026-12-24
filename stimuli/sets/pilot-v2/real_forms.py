@@ -36,7 +36,7 @@ def main():
     rows = [(r['item_id'], r['char'], r['role']) for r in read('items.csv') if r['lexicality'] == 'real']
     rows += [(r['item_id'], r['char'], r['reason']) for r in read('excluded.csv') if r['item_id'].startswith('R')]
     rows.sort()
-    assert len(rows) == 90, len(rows)
+    assert len(rows) == 120, len(rows)
 
     with open(os.path.join(here, 'real_forms.csv'), 'w', encoding='utf-8', newline='') as fh:
         w = csv.writer(fh, lineterminator='\n')

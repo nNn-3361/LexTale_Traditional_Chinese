@@ -5,7 +5,7 @@ The team's own item set, made with the pseudo-character maker
 
 | Type | Items | IDs |
 | --- | --- | --- |
-| Real characters (test) | 60 | R001-R089, with gaps (see "Selection of 60 real characters") |
+| Real characters (test) | 90 | R001-R089 with gaps (see "Selection of 60 real characters"), R091-R120 (see "Second real batch") |
 | Real characters (practice only) | 2 | R064, R081 |
 | Pseudo-characters | 42 | P006-P128, with gaps (see below) |
 
@@ -22,14 +22,15 @@ All images are 400 x 400 transparent PNGs rendered in Noto Serif TC by the maker
 - `excluded.csv`: items left out, with the reason: pseudo-characters `exists_in_unicode` or
   `team_review`, real characters `not_selected_*` (see below). The `char` column is filled for
   real characters.
-- `real_forms.csv`: every real character of the 90 (used or left out), its Simplified form,
+- `real_forms.csv`: every real character (120: the team's 90, used or left out, and the second batch of 30), its Simplified form,
   whether the two forms are the same, and how it is used. Written by `real_forms.py`.
 - `merge_team_csvs.py`: the script that merged the team's batch exports into `items.csv`
   and copied the images. Usage:
-  `python3 merge_team_csvs.py <team folder> <this folder> <batch 2 folder> <batch 3 folder> <batch 4 folder> <batch 5 folder> <batch 6 folder> <batch 7 folder>`,
+  `python3 merge_team_csvs.py <team folder> <this folder> <batch 2 folder> <batch 3 folder> <batch 4 folder> <batch 5 folder> <batch 6 folder> <batch 7 folder> <real batch 2 folder>`,
   where the team folder has `real words/` and `fake words/` with the exported CSVs and the
-  renamed PNGs, and each later batch folder (`pseudo-characters 2` to `pseudo-characters 7`) has
-  one `items.csv` and its PNGs.
+  renamed PNGs, each later batch folder (`pseudo-characters 2` to `pseudo-characters 7`) has
+  one `items.csv` and its PNGs, and the real batch 2 folder (`real characters 2`) has the maker's
+  export of the second real batch.
 - `items.csv` has the maker's `weight_a` and `weight_b` columns (stroke thickness). They are
   empty for items made before the maker had this setting.
 
@@ -269,7 +270,57 @@ that run's test (58 real tested). So R064 懿 and R081 鑫 are kept with `role =
 always the 2 real practice items and never test items (`planRun` in `web/src/beta/bank.ts`).
 Practice pseudo items still come from the 12 pseudo items not drawn in a run.
 
-Each pilot run now has all 60 real test items and 30 of the 42 pseudo-characters, drawn at random.
+## Second real batch (2026-12-24)
+
+At the user's request, 30 new real characters were added as R091-R120, so the pilot again has 90
+real test items (plus the 2 practice items), like LEXTALE_CH's pilot pool of 90. Each pilot run
+draws 60 of the 90 real and 30 of the 42 pseudo items at random, and the final 60 are to be chosen
+from the pilot data. The characters were chosen by an AI assistant with the criteria below and
+must be checked by the team.
+
+R091-R120: 釣 罷 頃 窺 飢 楓 詠 莖 紡 樁 馴 紳 箏 棗 啞 貯 詫 鋤 絹 窪 莢 狽 殞 紈 慍 蟄 猙 芻 澗 蒔
+
+Criteria:
+
+- Frequency (MOE 2012-2015 tables, as above): at least 2 occurrences. The number per band was set
+  so that the 60 selected items plus these 30 follow LEXTALE_CH's pilot pool of 90 (Chan & Chang,
+  2018, Table 1): 20-100: 2, 10-20: 8, 5-10: 5, 1-5: 7, below 1: 8. Within a band, characters near
+  the middle of the band (in log frequency) were preferred to characters at its edges.
+- Stroke count (complexity): kTotalStrokes (Traditional value) from the Unihan database, version
+  18.0 (https://github.com/unicode-org/unicodetools, `unicodetools/data/ucd/18.0.0/Unihan/`).
+  The 30 have a mean of 12.5 strokes (SD 2.1, range 9-17); the 60 selected items have 12.6
+  (SD 3.5, range 7-19). Band means are close as well.
+- Structure (cjkvi-ids, https://github.com/cjkvi/cjkvi-ids, commit 86b4d161): only left-right (⿰)
+  and top-bottom (⿱) characters, 20 and 10, the same 2:1 ratio as the 60 selected items (41 and 19).
+- Form: every one of the 30 has a Traditional form that differs from its Simplified form
+  (Unihan kSimplifiedVariant); pairs that differ only slightly (for example 柵/栅) were avoided.
+- In Big5 (Unihan kBigFive): level 1 (common characters) for bands of 1 per million and above;
+  level 1 or 2 below 1 per million (殞, 蟄 and 蒔 are level 2).
+- Not in the team's 90 and not one of the 60 LEXTALE_CH real items (their Traditional forms).
+- Left out by hand: chemical elements, characters mostly used as surnames or place names, variant
+  forms, and characters whose Simplified form is also a common, different Traditional character
+  (for example 繫/系) [Unverified, confidence 75%; a judgement, not a measure].
+
+Band counts of the 90 test items (60 + 30) and of LEXTALE_CH's pilot pool:
+
+| Band (per million) | Our 90 | LEXTALE_CH pilot pool |
+| --- | --- | --- |
+| > 100 | 6 | 2 |
+| 20-100 | 8 | 8 |
+| 10-20 | 16 | 17 |
+| 5-10 | 14 | 14 |
+| 1-5 | 22 | 23 |
+| < 1 | 24 | 26 |
+
+Of the 90 test items, 56 have a Traditional form that differs from the Simplified form and 34 are
+the same in both scripts.
+
+The images were rendered with the pseudo-character maker in this repository (Noto Serif TC,
+400 x 400, white background, the same settings as the team's real items), by an automated browser
+(headless Chromium on Linux). Rendering the team's R001-R003 and R064 the same way gives the same
+glyph position and size (ink box within 1 px), but anti-aliased edge pixels differ slightly from
+the team's images, probably because the team rendered on macOS [Unverified, confidence 70%]. The
+team may re-export these 30 on their own computer for identical rendering.
 
 ## Review before the pilot [TBD]
 
