@@ -5,19 +5,25 @@ The team's own item set, made with the pseudo-character maker
 
 | Type | Items | IDs |
 | --- | --- | --- |
-| Real characters | 90 | R001-R090 |
+| Real characters (test) | 60 | R001-R089, with gaps (see "Selection of 60 real characters") |
+| Real characters (practice only) | 2 | R064, R081 |
 | Pseudo-characters | 42 | P006-P128, with gaps (see below) |
 
 All images are 400 x 400 transparent PNGs rendered in Noto Serif TC by the maker.
 
 ## Files
 
-- `items.csv`: one row per item, in the maker's CSV format, plus three columns:
+- `items.csv`: one row per item, in the maker's CSV format, plus four columns:
   - `source_file`, `source_item_id`: the team's export file and the item ID in it
     (the team exported several batches, and each batch restarts its IDs at 001).
   - `review_status`: `pending` for every item.
+  - `role`: `test`, or `practice` for an item used only as a practice item (never as a test item).
 - `images/`: one PNG per item, named by `item_id`.
-- `excluded.csv`: pseudo-characters left out, with the reason (`exists_in_unicode` or `team_review`, see below).
+- `excluded.csv`: items left out, with the reason: pseudo-characters `exists_in_unicode` or
+  `team_review`, real characters `not_selected_*` (see below). The `char` column is filled for
+  real characters.
+- `real_forms.csv`: every real character of the 90 (used or left out), its Simplified form,
+  whether the two forms are the same, and how it is used. Written by `real_forms.py`.
 - `merge_team_csvs.py`: the script that merged the team's batch exports into `items.csv`
   and copied the images. Usage:
   `python3 merge_team_csvs.py <team folder> <this folder> <batch 2 folder> <batch 3 folder> <batch 4 folder> <batch 5 folder> <batch 6 folder> <batch 7 folder>`,
@@ -178,11 +184,11 @@ million, the LEXTALE_CH frequency band, and the count per year. `real_frequency.
 `python3 real_frequency.py <moe csv folder>`, with the CSV folder
 `教育部2011-2015常用字頻、詞頻表/2011-2015/csv/` of https://github.com/irvin/moe-common-phrases-of-zhtw
 (commit `08977555`). The same source was used by the earlier draft set. The tables are not
-openly licensed; only the counts of our 90 characters are stored here (see Open issues in the
+openly licensed; only the counts of our real characters are stored here (see Open issues in the
 main README). The pilot and analysis pages read the band and per-million columns from this file.
 
 The team chose the real characters without recording a frequency target, so this only describes
-the set afterwards. Compared with the 90 real characters of LEXTALE_CH's pilot pool
+the set afterwards. Before the selection of 60 (next section), compared with the 90 real characters of LEXTALE_CH's pilot pool
 (Chan & Chang, 2018, Table 1, frequencies from Da, 2004):
 
 | Band (per million) | This set | LEXTALE_CH pilot pool |
@@ -205,6 +211,66 @@ Variants, https://dict.variants.moe.edu.tw/]. Native speakers may reject such it
 real character". The team should check these eight first; the pilot data (percent "real"
 among native speakers) will also show it.
 
+## Selection of 60 real characters (2026-12-24)
+
+The test uses exactly 60 real characters, so the 90 were cut down to 60 test items and 2 practice
+items; the other 28 are left out (`excluded.csv`, images removed; they are still in the git
+history). The selection was made with an AI assistant at the user's request and must be checked by
+the team in review.
+
+Why the form matters: in the pilot, Traditional and Simplified readers take both this test and
+LEXTALE_CH, and we expect Traditional readers to do better on this test. A character written the
+same way in both scripts does not separate the two groups, so characters whose Traditional form
+differs from the Simplified form are preferred.
+
+How the Simplified forms were found: OpenCC's Traditional-to-Simplified character table
+(`real_forms.py`, source in the script). Of the 90 characters, 30 have a different Simplified
+form and 60 are the same in both scripts [Unverified, confidence 85%: OpenCC does not list every
+variant]. Not every shared-form character could be left out: 60 are needed and only 30 differ.
+
+Criteria, in order:
+
+1. Leave out the 8 characters that do not occur in the MOE corpus (R062 鯇, R063 氖, R080 嬡,
+   R082 騂, R085 蹔, R086 皷, R087 萻, R090 閿; see the previous section). Native speakers, the
+   difficulty baseline, may not know them. Reason `not_selected_zero_frequency`.
+2. Keep every remaining character with a different Simplified form (26).
+3. Fill the other 34 places with shared-form characters, keeping a spread of difficulty: all
+   shared-form characters at 5 per million or more (16, including 的, 是, 要 as easy anchors for
+   learners), then 11 of the 18 at 1-5 per million and 7 of the 22 below 1 per million.
+4. Among the shared-form characters at 1-5 per million, leave out the 7 that are mostly used in
+   personal or place names (苡, 翊, 歆, 葳, 枋, 鑫, 懿) [Unverified, confidence 75%; a judgement,
+   not a corpus measure]. 5 of them are `not_selected_name_character`; 鑫 and 懿 are kept as the
+   two practice items (below).
+5. Among the shared-form characters below 1 per million, keep those that appear in common words or
+   idioms (燠 in 燠熱, 揠 in 揠苗助長, 窿 in 窟窿, 豢 in 豢養, 蹩 in 蹩腳, 蒻 in 蒟蒻), plus 玨
+   (Simplified Chinese normally writes 珏, although OpenCC lists no pair [Unverified, confidence
+   70%]). The other 15 are `not_selected_shared_form`: R045 玳, R046 峪, R048 荏, R049 巽,
+   R052 篁, R057 犍, R058 稗, R060 蘅, R061 毽, R067 掂, R069 蚺, R071 哏, R072 蒿, R083 酢,
+   R088 孖.
+
+Result (60 test items, by frequency band and form):
+
+| Band (per million) | Different form | Shared form | Total |
+| --- | --- | --- | --- |
+| > 100 | 2 | 4 | 6 |
+| 20-100 | 2 | 4 | 6 |
+| 10-20 | 2 | 6 | 8 |
+| 5-10 | 7 | 2 | 9 |
+| 1-5 | 4 | 11 | 15 |
+| < 1 | 9 | 7 | 16 |
+| All | 26 | 34 | 60 |
+
+Shared-form characters kept (34): 恐 稚 淑 慨 萎 倘 茄 埔 灼 絮 侏 烽 寮 茁 芋 燠 霆 馥 咄 弩 俸 坷
+揠 幌 窿 茴 豢 蹩 玨 要 的 是 蒻 恬.
+
+Practice items: the pilot page shows 2 real and 2 pseudo practice items before the test. With
+exactly 60 real items in the bank, practice items would have to come from the 60 and be left out of
+that run's test (58 real tested). So R064 懿 and R081 鑫 are kept with `role = practice`: they are
+always the 2 real practice items and never test items (`planRun` in `web/src/beta/bank.ts`).
+Practice pseudo items still come from the 12 pseudo items not drawn in a run.
+
+Each pilot run now has all 60 real test items and 30 of the 42 pseudo-characters, drawn at random.
+
 ## Review before the pilot [TBD]
 
 Every item must be checked by a person (see the maker's README). Items to look at first,
@@ -216,5 +282,4 @@ found while merging (component readings are from the images and may be wrong):
 - P094 (族+談, 言 with the right part of 族) differs from the real character 誒 only in the top
   of its right part.
 - P114 (盤+愛, 般 over 夂) looks close to the real character 媻 (般 over 女).
-- The set has 90 real and 42 pseudo items, not 1:1 [TBD: the team decides the ratio; LEXTALE_CH
-  uses 60 real and 30 pseudo in its final test].
+- The 60 real characters were chosen on 2026-12-24 (see above); the team should check the choice.

@@ -17,6 +17,8 @@ export interface Item {
   ids: string;
   strokes: number | null;
   review: string;
+  /** "practice": used only as a practice item, never as a test item. */
+  role: "test" | "practice";
   /** Image path relative to the page. */
   image: string;
 }
@@ -72,23 +74,27 @@ const take = (items: Item[], lex: Lexicality, n: number) => shuffle(items.filter
  * responses over all items, so the team can pick the final fixed items from
  * the pilot data. If the bank has fewer items of a kind, all of them are used.
  *
- * The bank has no separate practice items yet [TBD]. Practice items (2 real,
- * 2 pseudo) are taken from bank items outside the chosen test set when there
- * are enough; otherwise (the full set) they are taken from the set and left out
- * of that run's test, so no item is shown twice and every item still gets data
- * in most runs. Test order is random for every run.
+ * Items with role "practice" are never test items. Practice items (2 real,
+ * 2 pseudo) are taken from them when there are at least 2 of a kind (the set
+ * has 2 real practice items, so all 60 real test items stay in the test).
+ * Otherwise they are taken from bank items outside the chosen test set when
+ * there are enough, or else from the test set and left out of that run's
+ * test, so no item is shown twice. Test order is random for every run.
  */
 export function planRun(bank: Item[], choice: SetChoice, withPractice: boolean): Plan {
+  const testBank = bank.filter((i) => i.role !== "practice");
   let pool: Item[];
-  if (choice === "quick") pool = [...take(bank, "real", 10), ...take(bank, "pseudo", 10)];
-  else if (choice === "form90") pool = [...take(bank, "real", FORM_REAL), ...take(bank, "pseudo", FORM_PSEUDO)];
-  else pool = bank.slice();
+  if (choice === "quick") pool = [...take(testBank, "real", 10), ...take(testBank, "pseudo", 10)];
+  else if (choice === "form90") pool = [...take(testBank, "real", FORM_REAL), ...take(testBank, "pseudo", FORM_PSEUDO)];
+  else pool = testBank.slice();
 
   let practice: Item[] = [];
   if (withPractice) {
-    const outside = bank.filter((i) => !pool.includes(i));
+    const fixed = bank.filter((i) => i.role === "practice");
+    const outside = testBank.filter((i) => !pool.includes(i));
+    const count = (items: Item[], lex: Lexicality) => items.filter((i) => i.lexicality === lex).length;
     const from = (lex: Lexicality) =>
-      outside.filter((i) => i.lexicality === lex).length >= 2 ? take(outside, lex, 2) : take(pool, lex, 2);
+      count(fixed, lex) >= 2 ? take(fixed, lex, 2) : count(outside, lex) >= 2 ? take(outside, lex, 2) : take(pool, lex, 2);
     practice = shuffle([...from("real"), ...from("pseudo")]);
     pool = pool.filter((i) => !practice.includes(i));
   }

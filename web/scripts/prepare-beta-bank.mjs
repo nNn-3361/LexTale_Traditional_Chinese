@@ -86,6 +86,7 @@ const items = rows.map((r) => {
     ids: r.ids || "",
     strokes: num(r.strokes),
     review: r.review_status || "",
+    role: r.role === "practice" ? "practice" : "test",
     image: `images/${basename(r.image)}`,
   };
 });
