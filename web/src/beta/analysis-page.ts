@@ -94,7 +94,7 @@ async function renderAnalysis() {
   const all = [...merged.values()].sort((a, b) => a.createdAt.localeCompare(b.createdAt));
   const labels = [...new Set(all.map((r) => r.label || ""))].sort();
   const runs = all.filter((r) => !filters.label || (r.label || "(none)") === filters.label);
-  const stats = itemStats(runs, bank.items);
+  const stats = itemStats(runs, bank.items.filter((i) => i.role !== "practice"));
   let shown = stats.filter(
     (s) =>
       (!filters.type || s.item.type === filters.type) &&
