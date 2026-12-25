@@ -2,7 +2,7 @@
 
 One line per change: date, summary, pull request. Newest first.
 
-- 2026-12-25: README rewritten as a public overview (pilot link, how the test works, pilot design, scoring, team, references); team notes and open issues moved to docs/development.md; ethics review notes and personal email addresses removed; README no longer points to the item set. Added LICENSE (MIT) and LICENSE-CC-BY-4.0; the MOE frequency counts are cited and not covered by CC BY. (#PR)
+- 2026-12-25: README rewritten as a public overview (pilot link, how the test works, pilot design, scoring, team, references); team notes and open issues moved to docs/development.md; ethics review notes and personal email addresses removed; README no longer points to the item set. Added LICENSE (MIT) and LICENSE-CC-BY-4.0; the MOE frequency counts are cited and not covered by CC BY. (#49)
 - 2026-12-24: Real characters cut from 90 to 60 test items plus 2 practice-only items (懿, 鑫); 28 left out (8 not in the MOE corpus, 5 name characters, 15 rare shared-form); characters whose Traditional and Simplified forms differ are preferred (26 of 60, list in real_forms.csv). Then 30 new real characters (R091-R120) were added, chosen by MOE frequency band, stroke count and structure to match LEXTALE_CH's pilot pool, all with different Traditional and Simplified forms; the pilot again draws 60 of 90 real items per run. (#48)
 - 2026-12-08: Team review removed 3 pseudo-characters (P014, P104, P111), so the set has 90 real and 42 pseudo items. (#46)
 - 2026-12-13: README item bank table now says 42 pseudo-characters (31 removed after team review), matching the set after #46. (#47)
