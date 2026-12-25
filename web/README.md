@@ -34,7 +34,7 @@ npm run build    # writes dist/
 The backend must be running on port 8000 (see `server/README.md`).
 
 Participant-facing text is in `src/text.ts`. The consent text there is a
-placeholder [TBD]; the final text needs ethics review approval. When it
+draft [TBD]. When it
 changes, update `CONSENT_VERSION` in `src/text.ts` and the server's
 `CONSENT_VERSION` setting together.
 
