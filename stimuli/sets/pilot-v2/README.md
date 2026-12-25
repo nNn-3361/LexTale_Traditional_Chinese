@@ -184,9 +184,9 @@ National Academy for Educational Research character frequency tables of the 常�
 million, the LEXTALE_CH frequency band, and the count per year. `real_frequency.py` writes it:
 `python3 real_frequency.py <moe csv folder>`, with the CSV folder
 `教育部2011-2015常用字頻、詞頻表/2011-2015/csv/` of https://github.com/irvin/moe-common-phrases-of-zhtw
-(commit `08977555`). The same source was used by the earlier draft set. The tables are not
-openly licensed; only the counts of our real characters are stored here (see Open issues in the
-main README). The pilot and analysis pages read the band and per-million columns from this file.
+(commit `08977555`). The same source was used by the earlier draft set. Only the counts of our real characters are stored here.
+These counts come from the Ministry of Education tables and are not covered by the CC BY 4.0
+license of the item set (see License in the main README). The pilot and analysis pages read the band and per-million columns from this file.
 
 The team chose the real characters without recording a frequency target, so this only describes
 the set afterwards. Before the selection of 60 (next section), compared with the 90 real characters of LEXTALE_CH's pilot pool
